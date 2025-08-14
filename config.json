@@ -1,0 +1,10 @@
+{
+  "question": "Had I known about the meeting, I ____ there on time.",
+  "options": [
+    "will be",
+    "would have been",
+    "was being"
+  ],
+  "correctIndex": 1,
+  "explanation": "This is a Third Conditional with inversion.\n\"Had I known\" = \"If I had known\".\nUse \"would have + past participle\" for unreal past results: \"would have been\"."
+}

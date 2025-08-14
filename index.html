@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>اختبار نحوي بسيط</title>
+  <meta name="description" content="سؤال واحد بثلاث إجابات مع نتيجة فورية.">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <h1>اختبار جرامر — سؤال واحد</h1>
+      <p class="muted">ألوان دافئة وتصميم بسيط — اكتب اسمك ثم اختر الإجابة.</p>
+    </header>
+
+    <section class="card">
+      <form id="quizForm" novalidate>
+        <div class="row">
+          <label for="name">اسمك</label>
+          <input id="name" name="name" type="text" required placeholder="اكتب اسمك هنا" />
+          <small class="error" data-for="name"></small>
+        </div>
+
+        <div id="questionBox" class="q-box">
+          <div class="q-text" id="qText">...تحميل السؤال</div>
+          <div class="answers" id="answers"></div>
+        </div>
+
+        <p id="status" class="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <footer class="foot muted">
+      <p>© <span id="year"></span> اختبار جرامر</p>
+    </footer>
+  </main>
+
+  <div class="overlay" id="overlayWrong" hidden>
+    <div class="screen wrong">
+      <img src="assets/cross.svg" alt="خطأ" class="icon-lg">
+      <p>إجابة غير صحيحة</p>
+      <button class="btn eye" id="showExplain">
+        <img src="assets/eye.svg" alt="" width="20" height="20"> شاهد الإجابة الصحيحة
+      </button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlayRight" hidden>
+    <div class="screen right">
+      <img src="assets/check.svg" alt="صحيح" class="icon-lg">
+      <p>إجابة صحيحة — أحسنت!</p>
+      <button class="btn" id="closeRight">تم</button>
+    </div>
+  </div>
+
+  <dialog id="explainDialog">
+    <h3>الإجابة الصحيحة</h3>
+    <p><strong id="correctText"></strong></p>
+    <pre id="explanation" class="explain"></pre>
+    <form method="dialog">
+      <button class="btn">إغلاق</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

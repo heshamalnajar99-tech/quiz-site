@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحة التحكم — السؤال والشرح</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <h1>لوحة التحكم</h1>
+      <p class="muted">عدّل السؤال والإجابات والشرح. أدخل مفتاح المدير مرة واحدة وسيتم حفظه محليًا.</p>
+    </header>
+    <section class="card">
+      <form id="adminForm">
+        <div class="row">
+          <label for="adminkey">مفتاح المدير (مرة واحدة)</label>
+          <input id="adminkey" type="password" placeholder="أدخل ADMIN_KEY" />
+        </div>
+        <div class="row">
+          <label for="question">السؤال</label>
+          <textarea id="question" rows="2" required></textarea>
+        </div>
+        <div class="row">
+          <label>الإجابات (٣ خيارات)</label>
+          <input id="opt0" placeholder="الخيار 1" required />
+          <input id="opt1" placeholder="الخيار 2" required />
+          <input id="opt2" placeholder="الخيار 3" required />
+        </div>
+        <div class="row">
+          <label>الإجابة الصحيحة</label>
+          <div class="radio">
+            <label><input type="radio" name="correct" value="0"> 1</label>
+            <label><input type="radio" name="correct" value="1"> 2</label>
+            <label><input type="radio" name="correct" value="2"> 3</label>
+          </div>
+        </div>
+        <div class="row">
+          <label for="explanation">الشرح</label>
+          <textarea id="explanation" rows="5" placeholder="اكتب سبب صحة الإجابة"></textarea>
+        </div>
+        <div class="row">
+          <button class="btn" type="submit">حفظ</button>
+          <button class="btn ghost" id="loadCurrent" type="button">تحميل الحالي</button>
+          <a class="btn ghost" id="downloadCsv" href="#" target="_blank">تحميل النتائج CSV</a>
+        </div>
+        <p id="adminStatus" class="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

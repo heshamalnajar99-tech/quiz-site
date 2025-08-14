@@ -1,0 +1,65 @@
+:root{
+  --bg: #fff8f1;
+  --fg: #3d2c2a;
+  --muted: #7a655c;
+  --card: #fff;
+  --border: #f0e2d5;
+  --accent: #f59e0b;
+  --accent-ink: #b45309;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --radius: 16px;
+  --shadow: 0 10px 25px rgba(0,0,0,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height:1.7;
+}
+.container{width:min(900px, 92%); margin-inline:auto; padding:28px 0}
+.top h1{margin:0 0 4px 0}
+.muted{color:var(--muted)}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+}
+.row{display:grid; gap:8px; margin-bottom:14px}
+input, textarea, button{font-family:inherit; font-size:16px}
+input, textarea{
+  background:#fff; border:1px solid var(--border); color:var(--fg);
+  border-radius:12px; padding:12px; outline:none;
+}
+input:focus, textarea:focus{border-color:var(--accent)}
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:10px 14px; border-radius:12px; border:1px solid var(--border);
+  background:var(--accent); color:white; text-decoration:none; cursor:pointer;
+}
+.btn:hover{background:var(--accent-ink)}
+.btn.ghost{background:#fff; color:var(--fg)}
+.q-box{display:grid; gap:14px}
+.q-text{font-size:clamp(18px, 2.8vw, 24px); font-weight:700}
+.answers{display:grid; gap:10px}
+.answer-btn{
+  display:block; width:100%; text-align:right; padding:12px 14px;
+  border-radius:12px; border:1px solid var(--border); background:#fff; cursor:pointer;
+}
+.answer-btn:hover{border-color:#e2d2bf}
+.error{color:var(--danger); min-height:18px}
+.foot{margin-top:16px}
+.overlay{position:fixed; inset:0; display:grid; place-items:center; background:rgba(0,0,0,.45)}
+.screen{width:min(420px, 90%); background:#fff; border-radius:16px; padding:24px; text-align:center; box-shadow:var(--shadow)}
+.screen.right{border:2px solid var(--success)}
+.screen.wrong{border:2px solid var(--danger)}
+.icon-lg{width:72px; height:72px; display:block; margin:0 auto 12px auto}
+.eye{display:inline-flex; align-items:center; gap:8px}
+dialog{border:none; border-radius:16px; padding:18px; max-width:min(560px, 92%); box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.explain{white-space:pre-wrap; background:#fff8f1; border:1px dashed #f3d7b8; padding:12px; border-radius:12px}
+.status{min-height:24px}
